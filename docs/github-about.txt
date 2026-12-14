@@ -1,0 +1,1 @@
+Diabetes risk research prototype with validated features, transparent baseline scoring, Brier-score evaluation, and Python unit tests.
