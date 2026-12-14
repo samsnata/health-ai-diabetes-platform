@@ -1,5 +1,8 @@
 # Health AI | Diabetes Risk Research
 
+![health-ai-diabetes-platform portfolio hero graphic](docs/hero.svg)
+
+
 **A research prototype demonstrating validated health features, a transparent baseline score and probabilistic model evaluation.**
 
 ![Health AI | Diabetes Risk Research — architecture overview](docs/overview.svg)
