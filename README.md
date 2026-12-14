@@ -1,26 +1,46 @@
-# health-ai-diabetes-platform
+# Health AI | Diabetes Risk Research
 
-**Implementation status:** An executable, standard-library-only domain baseline with automated unit-test source. This is not yet a deployed application or a benchmarked production platform.
+**A research prototype demonstrating validated health features, a transparent baseline score and probabilistic model evaluation.**
 
-## Architecture
+![Health AI | Diabetes Risk Research — architecture overview](docs/overview.svg)
 
-- [Architecture and customer acceptance criteria](docs/architecture.md)
-- [Typed domain logic](src/core.py)
-- [Unit tests](tests/test_core.py)
+> **Engineering status:** Implemented and testable domain-level baseline. The banner depicts the intended workflow; API, external tool integrations, model-training pipelines and production deployment are not claimed unless explicitly implemented.
 
-## Reproduce
+## At a glance
 
-Requires Python 3.10+; no third-party packages.
+- Research feature-range validation
+- Deterministic illustrative baseline scoring
+- Brier-score evaluation for probability calibration
+- Clearly documented non-clinical limitations
+
+## How it works
+
+```mermaid
+flowchart LR
+ A["Synthetic features"] --> B["Feature validation"]
+ B --> C["Illustrative score"]
+ C --> D["Calibration evaluation"]
+```
+
+## Implementation
+
+| Layer | Technology | Status |
+|---|---|---|
+| Domain core | Python 3.10+ standard library | Implemented in [src/core.py](src/core.py) |
+| Domain tests | Python unittest | Source included in [tests/test_core.py](tests/test_core.py) |
+| Architecture and delivery plan | Mermaid and written ADR-style documentation | [Architecture](docs/architecture.md) |
+
+### Run locally
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-## Next engineering milestones
+## Next milestones
 
-1. Introduce typed API adapters without coupling core logic to infrastructure.
-2. Extend integration tests to cover failure handling, multi-tenancy and authorization.
-3. Add evaluation fixtures and measurable acceptance thresholds.
-4. Run sandbox and gated pilot evaluations before considering production rollout.
+1. Introduce FastAPI or service adapters without coupling business rules to transport.
+2. Add mocked integration contracts, observability, policy versioning and negative-path integration tests.
+3. Benchmark on held-out synthetic or appropriately licensed data, reporting actual results and known limitations.
+4. Harden security and conduct staged validation before any real-world deployment.
 
-**Data and safety:** examples must use synthetic or appropriately licensed data; no secrets, patient records, customer credentials or sensitive financial data. See [LICENSE](LICENSE) for source rights.
+**Safety & IP:** Do not store credentials or sensitive customer / patient / financial records. Original code is all-rights-reserved ([LICENSE](LICENSE)).
